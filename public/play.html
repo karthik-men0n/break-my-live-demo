@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break My Live Demo</title>
+<style>
+  :root { --ink:#14233a; --cream:#fbf1dd; --timber:#40261b; --ember:#ffb454; --red:#b8371f; --serif:Georgia,"Iowan Old Style",serif; }
+  * { box-sizing:border-box; margin:0; }
+  body { min-height:100dvh; padding:22px 16px calc(22px + env(safe-area-inset-bottom)); background:var(--ink); color:var(--cream); font:17px/1.45 system-ui,sans-serif; }
+  main { max-width:480px; margin:auto; }
+  h1 { font:400 38px/1.05 var(--serif); }
+  .who { margin-top:8px; color:#b9c5da; }
+  .status { margin:18px 0; padding:12px 14px; min-height:68px; display:flex; align-items:center; border-radius:6px; background:#20324f; }
+  .status.bad { background:#5a2a24; } .status.good { background:#1f4a3d; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  button { font:inherit; border:0; border-radius:6px; cursor:pointer; touch-action:manipulation; }
+  .grid button { min-height:92px; padding:12px; text-align:left; font:400 21px/1.15 var(--serif); background:var(--cream); color:var(--timber); box-shadow:0 5px 0 #c9a876; }
+  .grid button:active { transform:translateY(4px); box-shadow:0 1px 0 #c9a876; }
+  .grid button small { display:block; margin-top:6px; font:14px/1.2 system-ui,sans-serif; color:var(--red); }
+  button:disabled { opacity:.45; cursor:default; }
+  :focus-visible { outline:3px solid var(--ember); outline-offset:3px; }
+  form { margin-top:28px; }
+  label { font:400 24px/1.2 var(--serif); }
+  textarea { display:block; width:100%; margin:10px 0; padding:12px; font:inherit; color:var(--timber); background:#fff; border:0; border-radius:6px; resize:vertical; }
+  form button { width:100%; min-height:54px; background:var(--ember); color:var(--timber); font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Break the cabin</h1>
+  <p class="who" id="who">Finding you a name</p>
+  <p class="status" id="status" role="status">Pick a sabotage, then watch the big screen.</p>
+  <div class="grid" id="grid"></div>
+  <form id="form">
+    <label for="idea">Or invent your own chaos</label>
+    <textarea id="idea" rows="2" maxlength="200" placeholder="Turn the moon into a giant disco ball"></textarea>
+    <button id="cook">Unleash it</button>
+  </form>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let busy = false, waitUntil = 0;
+const say = (text, cls = "") => { $("status").textContent = text; $("status").className = "status " + cls; };
+const refresh = () => {
+  const off = busy || Date.now() < waitUntil;
+  document.querySelectorAll("button").forEach((b) => (b.disabled = off));
+};
+async function hit(body, wait) {
+  if (busy) return;
+  busy = true; refresh();
+  say(body.type === "custom" ? "Cooking your chaos. This takes a few seconds." : "Sending it over.");
+  try {
+    const r = await fetch("/api/sabotage", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    const d = await r.json();
+    say(d.message || d.error, r.ok ? "good" : "bad");
+    if (r.ok) { waitUntil = Date.now() + wait; if (body.type === "custom") $("idea").value = ""; navigator.vibrate?.(60); }
+  } catch { say("No connection to the cabin. Check your signal and try again.", "bad"); }
+  busy = false; refresh();
+}
+$("form").onsubmit = (e) => { e.preventDefault(); const idea = $("idea").value.trim(); idea.length < 3 ? say("Describe the chaos in a few words first.", "bad") : hit({ type: "custom", idea }, 20000); };
+async function start() {
+  try {
+    const me = await (await fetch("/api/me")).json();
+    $("who").textContent = "You are " + me.name;
+    $("grid").replaceChildren(...me.presets.map((p) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.dataset.id = p.id; b.append(p.label, document.createElement("small"));
+      b.onclick = () => hit({ type: p.id }, 5000);
+      return b;
+    }));
+  } catch { say("No connection to the cabin. Retrying.", "bad"); setTimeout(start, 2000); }
+}
+async function poll() {
+  if (!document.hidden) try {
+    const s = await (await fetch("/api/state?since=1e15")).json();
+    document.querySelectorAll("#grid button").forEach((b) => {
+      const o = s.open.find((x) => x.type === b.dataset.id);
+      b.lastChild.textContent = o ? "Broken right now" : "";
+    });
+  } catch {}
+  setTimeout(poll, 2500);
+}
+setInterval(refresh, 500);
+start(); poll();
+</script>
+</body>
+</html>

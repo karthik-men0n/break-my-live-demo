@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "mock-llm", "runtimeExecutable": "node", "runtimeArgs": ["test/mock-llm.mjs"], "port": 8099 },
+    { "name": "rehearsal", "runtimeExecutable": "node", "runtimeArgs": ["--env-file=.env", "test/rehearsal.mjs"], "port": 8080 }
+  ]
+}

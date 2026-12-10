@@ -1,0 +1,226 @@
+:root {
+  --night: #14233a;
+  --dusk: #3b4a6b;
+  --snow: #eef3f4;
+  --ember: #ffb454;
+  --flame: #f2643d;
+  --timber: #6b4230;
+  --pine: #1d3b3a;
+  --font: Georgia, "Iowan Old Style", serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--snow);
+  font-family: var(--font);
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(var(--night) 20%, var(--dusk) 85%);
+}
+
+.moon {
+  position: absolute;
+  top: 9vh;
+  right: 11vw;
+  width: 11vmin;
+  height: 11vmin;
+  border-radius: 50%;
+  background: var(--snow);
+  box-shadow: 0 0 9vmin rgba(238, 243, 244, 0.45);
+}
+
+.hills {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 62vh;
+}
+
+.hill-far {
+  fill: #2c3c5c;
+}
+
+.hill-near {
+  fill: var(--snow);
+}
+
+.pines {
+  fill: var(--pine);
+}
+
+.scene {
+  position: relative;
+  height: 100vh;
+}
+
+header {
+  position: absolute;
+  top: 8vh;
+  left: 6vw;
+  max-width: 62vw;
+}
+
+h1 {
+  font-size: clamp(2rem, 6.4vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.tagline {
+  margin-top: 1.6vh;
+  font-size: clamp(1rem, 1.9vw, 1.7rem);
+  color: var(--ember);
+}
+
+.cabin {
+  position: absolute;
+  left: 58%;
+  bottom: 17vh;
+  width: 44vmin;
+  margin-left: -26vmin;
+}
+
+.roof {
+  height: 15vmin;
+  margin: 0 -4vmin;
+  background: var(--snow);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.walls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 19vmin;
+  background: repeating-linear-gradient(var(--timber) 0 2.6vmin, #5a3626 2.6vmin 3vmin);
+}
+
+.window {
+  width: 9vmin;
+  height: 8vmin;
+  margin-bottom: 6vmin;
+  background: var(--ember);
+  border: 0.8vmin solid #40261b;
+  box-shadow: 0 0 6vmin var(--ember);
+}
+
+.door {
+  width: 8vmin;
+  height: 14vmin;
+  background: #40261b;
+  border-radius: 4vmin 4vmin 0 0;
+}
+
+.chimney {
+  position: absolute;
+  top: 1vmin;
+  right: 5vmin;
+  width: 5vmin;
+  height: 10vmin;
+  background: #7d3b31;
+}
+
+.smoke {
+  position: absolute;
+  top: -3vmin;
+  left: 1vmin;
+  width: 4vmin;
+  height: 4vmin;
+  border-radius: 50%;
+  background: rgba(238, 243, 244, 0.35);
+  animation: drift 6s linear infinite;
+}
+
+.smoke:nth-child(2) {
+  animation-delay: 2s;
+}
+
+.smoke:nth-child(3) {
+  animation-delay: 4s;
+}
+
+.fire {
+  position: absolute;
+  left: 58%;
+  bottom: 9vh;
+  width: 14vmin;
+  height: 16vmin;
+  margin-left: 27vmin;
+}
+
+.flame {
+  position: absolute;
+  bottom: 2vmin;
+  left: 50%;
+  border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%;
+  transform-origin: bottom;
+}
+
+.flame-back {
+  width: 10vmin;
+  height: 13vmin;
+  margin-left: -5vmin;
+  background: var(--flame);
+  box-shadow: 0 0 10vmin var(--flame);
+}
+
+.flame-front {
+  width: 5vmin;
+  height: 8vmin;
+  margin-left: -2.5vmin;
+  background: var(--ember);
+}
+
+.logs {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 3vmin;
+  border-radius: 2vmin;
+  background: var(--timber);
+}
+
+.menu {
+  position: absolute;
+  left: 6vw;
+  bottom: 8vh;
+  padding: 2.4vh 2vw;
+  background: #fbf1dd;
+  color: #40261b;
+  border-radius: 4px;
+}
+
+.menu h2 {
+  font-size: clamp(1rem, 1.7vw, 1.6rem);
+  font-weight: 400;
+}
+
+.menu ul {
+  margin-top: 1vh;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(0.85rem, 1.25vw, 1.15rem);
+  line-height: 1.7;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(0.5); opacity: 0.9; }
+  to { transform: translate(6vmin, -22vmin) scale(2); opacity: 0; }
+}

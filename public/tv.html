@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break My Live Demo</title>
+<style>
+  :root { --ink:#0d1626; --panel:#121f35; --line:#263757; --snow:#eef3f4; --dim:#8fa0bd; --ember:#ffb454; --red:#ff7d66; --green:#8fd6a0; --cream:#fbf1dd;
+    --mono:"Cascadia Code","JetBrains Mono",Consolas,ui-monospace,monospace; --serif:Georgia,"Iowan Old Style",serif; }
+  * { box-sizing:border-box; margin:0; }
+  body { height:100vh; overflow:hidden; display:grid; grid-template-columns:minmax(0,58fr) minmax(0,42fr); background:var(--ink); color:var(--snow); font-family:var(--mono); }
+  .left, .right { display:flex; flex-direction:column; min-height:0; min-width:0; }
+  .bar { display:flex; align-items:center; gap:1.2vw; height:5.4vh; padding:0 1.2vw; font-size:clamp(11px,.95vw,20px); color:var(--dim); background:var(--panel); border-bottom:1px solid var(--line); white-space:nowrap; }
+  .bar b { color:var(--snow); font-weight:400; }
+  .bar span:last-child { margin-left:auto; }
+  .frames { position:relative; flex:1; background:#14233a; }
+  iframe { position:absolute; inset:0; width:100%; height:100%; border:0; opacity:0; transition:opacity .25s; }
+  iframe.on { opacity:1; }
+  .right { border-left:1px solid var(--line); }
+  .meter { height:.9vh; background:var(--line); }
+  .meter i { display:block; height:100%; width:100%; background:var(--ember); transition:width .6s, background .6s; }
+  .meter.hurt i { background:var(--red); }
+  #term { flex:1; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; padding:1.4vh 1.2vw; font-size:clamp(12px,1.12vw,24px); line-height:1.5; }
+  .ln { display:grid; grid-template-columns:5.6em minmax(0,1fr); overflow-wrap:anywhere; animation:in .18s ease-out; }
+  .ln time { color:#5b6d8c; }
+  .sabotage { color:var(--red); } .sabotage em { font-style:normal; color:var(--dim); }
+  .say { color:var(--cream); } .say::before { content:none; }
+  .tool, .system { color:var(--dim); }
+  .edit { color:var(--ember); } .edit div { color:var(--red); white-space:pre; overflow:hidden; text-overflow:ellipsis; } .edit div.add { color:var(--green); }
+  .fixed, .ok { color:var(--green); }
+  .backup { color:var(--ink); } .backup span { background:var(--red); padding:0 .4em; }
+  @keyframes in { from { opacity:0; transform:translateY(6px); } }
+  .join { display:flex; align-items:stretch; gap:1.4vw; padding:1.6vh 1.2vw; background:var(--cream); color:#40261b; }
+  .join img { width:min(23vh,13vw); height:min(23vh,13vw); flex:none; }
+  .join div { min-width:0; display:flex; flex-direction:column; justify-content:center; }
+  .join h1 { font:400 clamp(20px,2.5vw,56px)/1.05 var(--serif); }
+  .join p { margin-top:.8vh; font-size:clamp(11px,.95vw,20px); overflow-wrap:anywhere; }
+  .score { display:flex; gap:1.6vw; margin-top:1.4vh; font-family:var(--serif); font-size:clamp(12px,1.05vw,22px); white-space:nowrap; }
+  .score b { display:block; font-weight:400; font-size:clamp(20px,2.3vw,50px); line-height:1.05; font-variant-numeric:lining-nums tabular-nums; }
+  @media (prefers-reduced-motion:reduce) { .ln { animation:none; } }
+</style>
+</head>
+<body>
+  <section class="left">
+    <div class="bar"><b id="host"></b><span id="ver"></span></div>
+    <div class="frames" id="frames"></div>
+  </section>
+  <section class="right">
+    <div class="bar"><b>sysadmin@cabin</b><span id="duty">connecting</span></div>
+    <div class="meter" id="meter"><i></i></div>
+    <div id="term"></div>
+    <div class="join">
+      <img src="/qr.svg" alt="QR code to join the sabotage">
+      <div>
+        <h1>Break this website</h1>
+        <p id="join"></p>
+        <div class="score" style="flex-direction:row;justify-content:flex-start">
+          <span><b id="hits">0</b>attacks</span>
+          <span><b id="agent">0</b>AI repairs</span>
+          <span><b id="crowd">0</b>crowd wins</span>
+          <span><b id="avg">–</b>average fix</span>
+        </div>
+      </div>
+    </div>
+  </section>
+<script>
+const $ = (id) => document.getElementById(id);
+let since = 0, boot = null, shown = -1, loading = false, misses = 0;
+
+function showSite(version) {
+  if (version === shown || loading) return;
+  loading = true;
+  const next = document.createElement("iframe");
+  next.setAttribute("sandbox", "allow-scripts");
+  next.title = "The live site";
+  const swap = () => {
+    if (!loading || !next.isConnected) return;
+    next.classList.add("on");
+    const old = [...$("frames").children].filter((f) => f !== next);
+    setTimeout(() => old.forEach((f) => f.remove()), 260);
+    shown = version;
+    $("ver").textContent = "version " + version;
+    loading = false;
+  };
+  next.onload = swap;
+  setTimeout(swap, 4000);
+  next.src = "/site/?v=" + version;
+  $("frames").append(next);
+}
+
+function line(e) {
+  const row = document.createElement("div");
+  row.className = "ln " + e.kind;
+  const time = document.createElement("time");
+  time.textContent = new Date(e.t).toLocaleTimeString("en-GB");
+  const body = document.createElement("span");
+  if (e.kind === "sabotage") {
+    const who = document.createElement("em");
+    who.textContent = e.by + " ";
+    body.append(who, e.text);
+  } else if (e.kind === "edit") {
+    body.append("patching " + e.text);
+    for (const [cls, sign, list] of [["del", "- ", e.del], ["add", "+ ", e.add]])
+      for (const l of list || []) {
+        const d = document.createElement("div");
+        d.className = cls;
+        d.textContent = sign + l;
+        body.append(d);
+      }
+  } else body.textContent = (e.kind === "say" ? "" : e.kind === "fixed" || e.kind === "ok" ? "✓ " : "") + e.text;
+  row.append(time, body);
+  $("term").append(row);
+  while ($("term").children.length > 60) $("term").firstChild.remove();
+}
+
+async function tick() {
+  try {
+    const s = await (await fetch("/api/state?since=" + since, { signal: AbortSignal.timeout(5000) })).json();
+    if (boot !== s.boot) {
+      if (boot) { $("term").textContent = ""; since = 0; shown = -1; boot = s.boot; return setTimeout(tick, 50); }
+      boot = s.boot;
+    }
+    s.events.forEach(line);
+    since = s.seq;
+    showSite(s.version);
+    misses = 0;
+    $("host").textContent = s.joinUrl.replace(/^https?:\/\//, "").replace(/\/play$/, "");
+    $("join").textContent = "Scan, or open " + s.joinUrl.replace(/^https?:\/\//, "");
+    $("duty").textContent = s.paused ? "paused" : s.open.length ? s.open.length + " broken" : s.onDuty ? "on call" : "all quiet";
+    $("meter").firstElementChild.style.width = s.cozy + "%";
+    $("meter").classList.toggle("hurt", s.cozy < 60);
+    $("hits").textContent = s.score.hits;
+    $("agent").textContent = s.score.agent;
+    $("crowd").textContent = s.score.crowd;
+    $("avg").textContent = s.score.agent ? (s.score.fixMs / s.score.agent / 1000).toFixed(0) + "s" : "–";
+  } catch {
+    if (++misses > 3) $("duty").textContent = "reconnecting";
+  }
+  setTimeout(tick, 500);
+}
+tick();
+</script>
+</body>
+</html>

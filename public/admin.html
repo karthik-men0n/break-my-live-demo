@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host controls</title>
+<style>
+  body { margin:0; padding:24px 16px; background:#14233a; color:#fbf1dd; font:18px/1.4 system-ui,sans-serif; }
+  main { max-width:420px; margin:auto; display:grid; gap:12px; }
+  button { min-height:60px; font:inherit; border:0; border-radius:6px; background:#fbf1dd; color:#40261b; cursor:pointer; }
+  :focus-visible { outline:3px solid #ffb454; outline-offset:3px; }
+</style>
+</head>
+<body><main>
+  <h1>Host controls</h1>
+  <p id="out" role="status">Pause stops new sabotage. The agent keeps repairing.</p>
+  <button data-a="pause">Pause sabotage</button>
+  <button data-a="resume">Resume sabotage</button>
+  <button data-a="restore">Restore the site</button>
+  <button data-a="reset">New game, clear scores</button>
+</main>
+<script>
+const out = document.getElementById("out");
+document.querySelectorAll("button").forEach((b) => (b.onclick = async () => {
+  try {
+    const r = await fetch("/api/admin", { method: "POST", headers: { "x-admin-token": location.hash.slice(1) }, body: JSON.stringify({ action: b.dataset.a }) });
+    const d = await r.json();
+    out.textContent = r.ok ? b.textContent + ": done" : d.error + ". Open this page as /admin#your-admin-token";
+  } catch { out.textContent = "No connection to the server"; }
+}));
+</script></body></html>

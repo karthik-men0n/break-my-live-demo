@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Last Warm Cabin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sky"><div class="moon"></div></div>
+
+  <svg class="hills" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path class="hill-far" d="M0 210 L170 90 L300 190 L470 60 L650 200 L820 100 L980 205 L1200 110 V400 H0Z"/>
+    <g class="pines">
+      <path d="M90 300 l45 -150 l45 150z M180 310 l32 -110 l32 110z M985 300 l45 -160 l45 160z M1080 310 l34 -115 l34 115z M30 315 l26 -90 l26 90z"/>
+    </g>
+    <path class="hill-near" d="M0 300 Q300 240 620 290 T1200 280 V400 H0Z"/>
+  </svg>
+
+  <main class="scene" id="scene">
+    <header>
+      <h1>The Last Warm Cabin</h1>
+      <p class="tagline">Come in, stamp your boots, the kettle is on.</p>
+    </header>
+
+    <div class="cabin" id="cabin">
+      <div class="chimney"><i class="smoke"></i><i class="smoke"></i><i class="smoke"></i></div>
+      <div class="roof"></div>
+      <div class="walls">
+        <div class="window"></div>
+        <div class="door"></div>
+        <div class="window"></div>
+      </div>
+    </div>
+
+    <div class="fire" id="fire">
+      <div class="flame flame-back"></div>
+      <div class="flame flame-front"></div>
+      <div class="logs"></div>
+    </div>
+
+    <section class="menu" id="menu">
+      <h2>On the stove tonight</h2>
+      <ul>
+        <li>Hot chocolate, extra marshmallows</li>
+        <li>Miso ramen with a soft egg</li>
+        <li>Mulled apple and cinnamon</li>
+      </ul>
+    </section>
+  </main>
+
+  <canvas id="snow"></canvas>
+  <script src="app.js"></script>
+</body>
+</html>

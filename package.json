@@ -1,0 +1,23 @@
+{
+  "name": "break-my-live-demo",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "trigger:dev": "trigger dev",
+    "trigger:deploy": "trigger deploy --env prod --env-file .env"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.20.0",
+    "@trigger.dev/sdk": "4.9.6",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@trigger.dev/build": "4.9.6",
+    "@types/node": "^24",
+    "trigger.dev": "4.9.6",
+    "typescript": "^5.9.0"
+  }
+}
