@@ -13,11 +13,11 @@
   .who { margin-top:8px; color:#b9c5da; }
   .status { margin:18px 0; padding:12px 14px; min-height:68px; display:flex; align-items:center; border-radius:6px; background:#20324f; }
   .status.bad { background:#5a2a24; } .status.good { background:#1f4a3d; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:17px 12px; }
   button { font:inherit; border:0; border-radius:6px; cursor:pointer; touch-action:manipulation; }
-  .grid button { min-height:92px; padding:12px; text-align:left; font:400 21px/1.15 var(--serif); background:var(--cream); color:var(--timber); box-shadow:0 5px 0 #c9a876; }
+  .grid button { display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; min-height:104px; padding:12px; text-align:left; font:400 21px/1.15 var(--serif); font-variant-numeric:lining-nums; background:var(--cream); color:var(--timber); box-shadow:0 5px 0 #c9a876; }
   .grid button:active { transform:translateY(4px); box-shadow:0 1px 0 #c9a876; }
-  .grid button small { display:block; margin-top:6px; font:14px/1.2 system-ui,sans-serif; color:var(--red); }
+  .grid button small { min-height:17px; margin-top:6px; font:14px/1.2 system-ui,sans-serif; color:var(--red); }
   button:disabled { opacity:.45; cursor:default; }
   :focus-visible { outline:3px solid var(--ember); outline-offset:3px; }
   form { margin-top:28px; }

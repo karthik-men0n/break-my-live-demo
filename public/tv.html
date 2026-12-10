@@ -6,11 +6,11 @@
 <title>Break My Live Demo</title>
 <style>
   :root { --ink:#0d1626; --panel:#121f35; --line:#263757; --snow:#eef3f4; --dim:#8fa0bd; --ember:#ffb454; --red:#ff7d66; --green:#8fd6a0; --cream:#fbf1dd;
-    --mono:"Cascadia Code","JetBrains Mono",Consolas,ui-monospace,monospace; --serif:Georgia,"Iowan Old Style",serif; }
+    --mono:"Cascadia Code","JetBrains Mono",Consolas,ui-monospace,monospace; --serif:Georgia,"Iowan Old Style",serif; --pad:max(14px,1.6vw); }
   * { box-sizing:border-box; margin:0; }
   body { height:100vh; overflow:hidden; display:grid; grid-template-columns:minmax(0,58fr) minmax(0,42fr); background:var(--ink); color:var(--snow); font-family:var(--mono); }
   .left, .right { display:flex; flex-direction:column; min-height:0; min-width:0; }
-  .bar { display:flex; align-items:center; gap:1.2vw; height:5.4vh; padding:0 1.2vw; font-size:clamp(11px,.95vw,20px); color:var(--dim); background:var(--panel); border-bottom:1px solid var(--line); white-space:nowrap; }
+  .bar { display:flex; align-items:center; gap:1.2vw; height:5.4vh; padding:0 var(--pad); font-size:clamp(11px,.95vw,20px); color:var(--dim); background:var(--panel); border-bottom:1px solid var(--line); white-space:nowrap; }
   .bar b { color:var(--snow); font-weight:400; }
   .bar span:last-child { margin-left:auto; }
   .frames { position:relative; flex:1; background:#14233a; }
@@ -20,7 +20,7 @@
   .meter { height:.9vh; background:var(--line); }
   .meter i { display:block; height:100%; width:100%; background:var(--ember); transition:width .6s, background .6s; }
   .meter.hurt i { background:var(--red); }
-  #term { flex:1; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; padding:1.4vh 1.2vw; font-size:clamp(12px,1.12vw,24px); line-height:1.5; }
+  #term { flex:1; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; padding:1.4vh var(--pad); font-size:clamp(12px,1.12vw,24px); line-height:1.5; }
   .ln { display:grid; grid-template-columns:5.6em minmax(0,1fr); overflow-wrap:anywhere; animation:in .18s ease-out; }
   .ln time { color:#5b6d8c; }
   .sabotage { color:var(--red); } .sabotage em { font-style:normal; color:var(--dim); }
@@ -30,13 +30,21 @@
   .fixed, .ok { color:var(--green); }
   .backup { color:var(--ink); } .backup span { background:var(--red); padding:0 .4em; }
   @keyframes in { from { opacity:0; transform:translateY(6px); } }
-  .join { display:flex; align-items:stretch; gap:1.4vw; padding:1.6vh 1.2vw; background:var(--cream); color:#40261b; }
+  .join { display:flex; align-items:center; gap:var(--pad); padding:var(--pad); background:var(--cream); color:#40261b; }
   .join img { width:min(23vh,13vw); height:min(23vh,13vw); flex:none; }
-  .join div { min-width:0; display:flex; flex-direction:column; justify-content:center; }
+  .join > div { min-width:0; flex:1; }
   .join h1 { font:400 clamp(20px,2.5vw,56px)/1.05 var(--serif); }
   .join p { margin-top:.8vh; font-size:clamp(11px,.95vw,20px); overflow-wrap:anywhere; }
-  .score { display:flex; gap:1.6vw; margin-top:1.4vh; font-family:var(--serif); font-size:clamp(12px,1.05vw,22px); white-space:nowrap; }
+  .join a { color:inherit; display:inline-block; }
+  .score { display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:.8vw; margin-top:1.4vh; font-family:var(--serif); font-size:clamp(12px,1.05vw,22px); white-space:nowrap; }
   .score b { display:block; font-weight:400; font-size:clamp(20px,2.3vw,50px); line-height:1.05; font-variant-numeric:lining-nums tabular-nums; }
+  @media (max-width:800px) {
+    body { grid-template-columns:minmax(0,1fr); grid-template-rows:60vh minmax(0,1fr); }
+    .right { border-left:0; }
+    .bar { height:36px; }
+    .meter { height:6px; }
+    .join img { display:none; }
+  }
   @media (prefers-reduced-motion:reduce) { .ln { animation:none; } }
 </style>
 </head>
@@ -53,8 +61,8 @@
       <img src="/qr.svg" alt="QR code to join the sabotage">
       <div>
         <h1>Break this website</h1>
-        <p id="join"></p>
-        <div class="score" style="flex-direction:row;justify-content:flex-start">
+        <p>Scan, or open <a id="join" href="/play"></a></p>
+        <div class="score">
           <span><b id="hits">0</b>attacks</span>
           <span><b id="agent">0</b>AI repairs</span>
           <span><b id="crowd">0</b>crowd wins</span>
@@ -125,7 +133,7 @@ async function tick() {
     showSite(s.version);
     misses = 0;
     $("host").textContent = s.joinUrl.replace(/^https?:\/\//, "").replace(/\/play$/, "");
-    $("join").textContent = "Scan, or open " + s.joinUrl.replace(/^https?:\/\//, "");
+    $("join").textContent = s.joinUrl.replace(/^https?:\/\//, "");
     $("duty").textContent = s.paused ? "paused" : s.open.length ? s.open.length + " broken" : s.onDuty ? "on call" : "all quiet";
     $("meter").firstElementChild.style.width = s.cozy + "%";
     $("meter").classList.toggle("hurt", s.cozy < 60);

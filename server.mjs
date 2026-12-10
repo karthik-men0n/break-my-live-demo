@@ -308,7 +308,7 @@ const readBody = (req, limit) =>
     req.on("error", no);
   });
 const page = (n) => readFileSync(join(ROOT, "public", n));
-const qr = await QRCode.toString(`${SITE_URL}/play`, { type: "svg", margin: 1, color: { dark: "#14233a", light: "#fbf1dd" } });
+const qr = await QRCode.toString(`${SITE_URL}/play`, { type: "svg", margin: 0, color: { dark: "#14233a", light: "#fbf1dd" } });
 
 http
   .createServer(async (req, res) => {
